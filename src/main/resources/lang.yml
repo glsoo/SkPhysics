@@ -1,0 +1,98 @@
+# SkPhysics messages
+
+# action bar text for the tools
+tool:
+  aim-at-block: "&caim at a physics block"
+  grabbed: "&agrabbed, &fleft-click to launch"
+  released: "&7released"
+  frozen: "&bfrozen"
+  thawed: "&athawed"
+  duplicated: "&dduplicated"
+  detached: "&dpiece detached"
+  single-block: "&7single block, nothing to unweld"
+  landed: "&alanded &f{count}&a block(s) to the grid"
+  land-failed: "&ccouldn't land that"
+  painted: "&drepainted"
+  glue-selected: "&aselected, &fclick another block to glue"
+  glue-done: "&aglued! &fKeep clicking to add more"
+  glue-cleared: "&7selection cleared"
+  connect-first: "&afirst point set, &fclick another block to connect"
+  connect-done: "&aconnected"
+  connect-cancelled: "&7connection cancelled"
+  thruster-on: "&athruster on"
+  thruster-off: "&7thruster off"
+  antigrav-on: "&bfloating"
+  antigrav-off: "&7gravity back on"
+  magnet-pull: "&dpulled &f{count}&d block(s) in"
+  hold-distance: "&7hold distance: &f{distance}"
+
+# riding, driving, owners
+ride:
+  riding: "&eriding, &fsneak to get off"
+  driving: "&bdriving, &fWASD to steer, sprint to boost, sneak to exit"
+  seat-taken: "&cthat seat is taken"
+  sit-first: "&csit down first, &fright-click a daylight detector, then the helm"
+  not-owner: "&cnot your ship, &fask the owner, or /skp owner"
+  owner-set: "&aOwner set to &f{player}, &fonly they can take the helm"
+  owner-cleared: "&aOwner cleared, &fanyone may pilot this build"
+  owner-current: "&eOwner: {owner}"
+  owner-nobody: "&7nobody (anyone may pilot)"
+  owner-unknown: "&cNo online player called &f{name}"
+
+# doors and levers built into a body
+interact:
+  lever-on: "&alever powered: &f{state}"
+  lever-off: "&7lever released: &f{state}"
+  engines-running: "engines running"
+  engines-cut: "engines cut"
+  button-pressed: "&apressed: &f{state}"
+  opened: "&eopened{extra}"
+  closed: "&eclosed{extra}"
+  open-walkthrough: " &fyou can walk through"
+  close-solid: " &fsolid again"
+
+# F to pick something up
+hold:
+  picked-up: "&aheld, &fpress F to drop"
+  dropped: "&7dropped"
+  nothing: "&cnothing in reach"
+  toggled: "&7F-to-hold: {state}. &7Look at a physics block and press F to pick it up or drop it"
+
+# build mode
+build:
+  enabled: "&aBuild mode &2ON. &fLeft-click a block to break, right-click to place. Aim at a physics build."
+  disabled: "&7Build mode &8OFF"
+  aim: "&7aim at a physics block"
+  added: "&aplaced"
+  taken: "&7that spot is taken"
+  broke: "&7broke a block off"
+
+# commands
+command:
+  player-only: "This command must be run by a player."
+  unknown: "&cUnknown: {arg}"
+  engine-started: "&aPhysics engine started"
+  engine-stopped: "&cPhysics engine stopped"
+  cleared-all: "&aCleared all physics blocks"
+  cleared-type: "&aCleared &f{count}&a loose {block} block(s) &7(welded builds left alone)"
+  cleared-none: "&7No loose {block} blocks to clear"
+  not-a-block: "&cNot a block: &f{name}"
+  reloaded: "&aSkPhysics reloaded. &fConfig, language & weights re-read, blocks kept."
+  aim-to-edit: "&cAim at a physics object to edit it."
+  aim-to-clone: "&cAim at a physics object to clone it."
+  aim-to-own: "&cAim at a physics object to set its owner."
+  cloned: "&aCloned that object &7(rotation, spin & tuning included)"
+  clone-failed: "&cCouldn't clone that."
+  set-ok: "&aSet &f{name}&a to &f{value}&a on that object."
+  set-bad-value: "&cValue must be a number: &f{value}"
+  set-unknown: "&cUnknown variable: &f{name} &7({options})"
+  no-target: "&cNo physics block within {range} blocks"
+  verbose-on: "&eVerbose native logs &aon. &fLibbulletjme will log every body it creates"
+  verbose-off: "&7Verbose native logs &coff. &fEngine chatter hidden (warnings still shown)"
+  threads-on: "&a* Thread bar ON. &fLive split of the per-body math across cores"
+  threads-off: "&7Thread bar OFF"
+
+# bits reused in several messages
+word:
+  on: "&aon"
+  off: "&coff"

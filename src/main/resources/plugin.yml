@@ -1,0 +1,20 @@
+name: SkPhysics
+version: 1.0.0
+main: dev.glso.skphysics.SkPhysics
+api-version: '1.21'
+author: glso
+description: Rigid-body block physics powered by libbulletjme.
+
+softdepend: [Skript]
+
+commands:
+  skp:
+    aliases: [skphysics]
+    description: Run the SkPhysics engine from chat.
+    usage: /skp <summon|start|stop|info|list|clear|reload|push|pull|launch|explode|freeze|thaw|remove|gravity|scatter|gather|rain|tower|ring|spin|wake|ragdoll|float|glow|timescale|players|pos1|pos2|sel|fill|weld|solidify|build|weightmap|tool|set|clone|owner|stats|threads|verbose|api <action> key=value ...>
+    permission: skphysics.use
+
+permissions:
+  skphysics.use:
+    description: Lets you run /skp.
+    default: op

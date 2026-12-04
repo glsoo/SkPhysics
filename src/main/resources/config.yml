@@ -1,0 +1,373 @@
+# SkPhysics
+physics:
+
+  # which simulation runs underneath: bullet, jbullet or jolt
+  # bullet is libbulletjme, the default, needs the native file from the readme
+  # jbullet is pure java and needs no native file, slower and older
+  # jolt is Jolt Physics, the fastest, needs its own native file
+  # an unknown name or an engine that will not start falls back to bullet
+  engine: bullet
+
+  # blocks/second^2, gravity is the vertical one, x and z tilt it or add wind
+  gravity: -9.81
+
+  gravity-x: 0.0
+
+  gravity-z: 0.0
+
+  # how much world around each body becomes collision
+  terrain-radius: 3
+
+  # solver steps per tick, more is steadier and costs more
+  sub-steps: 4
+
+  # cap on live bodies, 0 is no cap
+  max-bodies: 0
+
+  # defaults for new bodies, bounce 0 to 1 and friction from 0 up
+  restitution: 0.2
+
+  friction: 0.8
+
+  # kg per block, lighter floats and heavier sinks, 0 turns buoyancy off
+  water-density: 3.0
+
+  # sealed gaps inside a build count as trapped air, so hollow hulls ride level
+  air-pockets: true
+
+  # bob on the waterline
+  water-bob: 2.5
+
+  # spray off things moving through water
+  water-particles:
+    enabled: true
+    type: SPLASH        # any Bukkit particle name (SPLASH, BUBBLE, FISHING, CLOUD, ...)
+    amount: 50          # MAX particles per emit (only reached at high speed)
+    every-ticks: 6      # ticks between emits (20 ticks = 1 second)
+    speed: 0.0          # particle velocity ("extra" value; 0 = drift)
+
+  # these always push a build up a bit, airship blocks
+  lift: [GLOWSTONE, SEA_LANTERN, SHROOMLIGHT]
+
+  lift-force: 12.0
+
+  # driving feel, the pilot seat is a lodestone
+  driving:
+    accel: 22.0            # throttle acceleration (higher = quicker to get going)
+    boost: 2.2             # sprint multiplier
+    max-speed: 24.0        # top speed (blocks/s)
+    turn-accel: 1.4        # how fast the turn rate ramps up while holding A/D
+    turn-max: 0.9          # max turn rate (rad/s) - lower = slower, wider turns
+    turn-release: 0.8      # how quickly the turn eases off when you let go (0-1)
+    steer-speed: 8.0       # speed at which steering reaches full authority (rudder bite)
+    forward-friction: 0.985 # forward glide (higher = coasts longer, lower = brakes)
+    lateral-grip: 0.68     # sideways grip: lower = carves harder, higher = slides more
+    self-right: 4.0        # how strongly a vehicle levels itself upright (stability)
+    rot-damp: 0.65         # roll/pitch spin damping
+    roll-factor: 0.06      # lean into turns; raise a lot to make it topple, 0 = none
+    thrust-force: 22.0     # thruster tool force
+    observer-thrust: 25.0  # auto-thruster force per observer block
+    aero-lift: 3.2         # wing (slab) lift per block, per block/s of speed
+    aero-min-speed: 4.0    # wings only generate lift above this speed
+    # jump climbs straight up, which is strong, so ops only
+    ascend-op-only: true
+    # steer off yaw alone so roll and pitch cannot twist the heading
+    level-heading: true
+
+  # weld a mostly wool envelope, open at the bottom is fine
+  balloon:
+    burners: [FIRE, SOUL_FIRE, CAMPFIRE]
+    max-blocks: 250        # largest build (in blocks) a balloon can float
+    lift: 1.2              # 1.0 = neutral hover; >1 rises (fly up), <1 sinks slowly
+    blocks-per-burner: 50  # how many blocks of envelope each burner fills with hot air
+    # ceiling, in world Y
+    max-height: 256.0
+    # handling
+    damp: 0.92
+    max-rise: 5.0
+    wind-x: 0.0
+    wind-z: 0.0
+
+  rotor:
+    enabled: true
+    radius: 3           # (2r+1)x(2r+1) area above the mast that counts as the disc
+    height: 3           # how many levels above the mast to look
+    lift-per-blade: 0.55
+    max-blades: 64
+    # blade sweep in rad/s, scales with the power being made
+    spin-rate: 8.0
+    # rotors redraw every tick no matter what, a swept blade needs it
+    look-control: true
+    look-tilt: 0.45
+    pitch-lift: 0.6
+    lean-torque: 2.0
+    follow-head: true
+    follow-gain: 4.0
+    follow-max-yaw: 2.5
+    spin-idle: 0.3
+    spin-speed-ref: 20.0
+    tilt: 0.35          # unmanned: how far the disc leans into its travel
+    tilt-speed: 12.0    # unmanned: speed at which that lean maxes out
+    max-rise: 6.0       # ascent cap so a big disc doesn't rocket
+
+  # put a beacon in a build and it rides above whatever is below
+  hover:
+    height: 3.0        # how high above the ground it holds
+    strength: 9.0      # how hard it corrects toward that height (higher = stiffer)
+    damping: 4.0       # vertical damping - raise if it bobs/pogos, lower for a floatier ride
+    scan: 12.0         # how far down it looks for ground
+    max-accel: 30.0    # clamp on the hover push (stops violent launches off a ledge)
+    over-liquids: true # true = can skim over water/lava, false = only solid ground
+    # downward puff out of each beacon
+    particles:
+      enabled: true
+      type: END_ROD     # any Bukkit particle (END_ROD, CLOUD, SMOKE, FLAME, ...)
+      count: 8          # points around the ring; 0 disables
+      radius: 0.55      # ring radius in blocks
+      every-ticks: 2    # how often it puffs (20 ticks = 1 second)
+      drop: 0.6         # how far below the beacon the ring sits
+      speed: 0.0        # particle velocity ("extra"); 0 = hangs in place
+
+  modules:
+    ballast-force: 26.0
+    core-boost: 0.35      # +35% engine output per power core
+    anchor-damping: 0.80
+    brake-damping: 0.88
+    gyro-strength: 0.60   # extra self-righting per gyro
+    gyro-damping: 0.18    # spin scrubbed per gyro
+
+  air:
+    linear-damping: 0.05
+    angular-damping: 0.10
+
+  self-right:
+    enabled: true
+    strength: 4.0
+    damping: 0.65
+    all-bodies: false
+
+  # riding and driving
+  seat:
+    anticheat-compat: true
+    # the client smooths a moving ship, so push the rider ahead or they trail
+    lookahead: 2.0
+    lookahead-per-speed: 0.0
+    lookahead-max: 6.0
+    max-offset: 4.0
+    # sink the rider so they sit in the seat, not on it
+    drop: 0.5
+
+  ownership:
+    enforce: true
+
+  # F to hold, per player with /skp players hold on
+  hold:
+    distance: 3.0   # how far in front of your eyes it rides
+    range: 12.0     # how far you can reach to pick something up
+
+  # doors, levers and buttons on a build
+  interact:
+    enabled: true
+    door-collision: true
+    lever-glow: true
+    power-stops: true
+
+  # carrying players around, live toggles are under /skp players
+  carry-max-speed: 16.0
+
+  # riders move by velocity, teleporting every tick fights the client
+  carry-air-assist: 0.85
+
+  # how the gun and F hold feel
+  grab:
+    distance: 4.0
+    min-distance: 1.5
+    max-speed: 40.0
+    range: 24.0
+    radius: 1.6
+    pick-radius: 1.2
+
+  player-push: false
+
+  player-walk: true
+
+  # blocks/s a body has to lose in one tick before parts come off
+  break-force: 5.0
+
+  # most parts one hit can take off, harder hits take more
+  break-max-parts: 4
+
+  render:
+    display-lookahead: 1.0
+    smooth-parts: 64
+    max-stride: 4
+    budget-parts: 0
+    solid-distance: 0.0
+
+  solver:
+    iterations: 10
+
+  sleep:
+    linear: 0.6
+    angular: 1.0
+    time: 0.5
+    ccd: true
+
+  threading:
+    async-physics: true
+    parallel-passes: true  # spread the per-body math across cores
+    threads: 0             # worker threads; 0 = auto (CPU cores - 1, leaving one for the server)
+    batch-size: 64         # bodies per worker task - lower = finer split, more hand-off overhead
+    # batching helps with lots of small props, one huge body cannot be split
+    big-body-threshold: 200
+    big-body-chunk: 48
+
+  # bullet logs a line per body it creates, this hides it
+  verbose-native-logs: false
+
+  wake-on-block-change: true
+
+  # park bodies when their chunk unloads instead of losing them
+  dormant-on-unload: true
+
+  # or just force-load the chunk under each body
+  keep-loaded:
+    enabled: false
+    radius: 1
+    max-chunks: 400
+
+  # bodies can stand on world pressure plates
+  pressure-plates:
+    enabled: true
+    refresh-ticks: 4
+    touch-tolerance: 0.15
+
+  # a body sitting on one of these takes its feel
+  surface-effects: true
+
+  slippery: [ICE, PACKED_ICE, BLUE_ICE, FROSTED_ICE]
+
+  bouncy: [SLIME_BLOCK]
+
+  sticky: [HONEY_BLOCK, SOUL_SAND]
+
+  slippery-friction: 0.05
+
+  sticky-friction: 1.4
+
+  bouncy-restitution: 0.9
+
+  # keeps a runaway script or a silly build from taking the server with it
+  limits:
+    # parts in one welded body, past this a weld is refused
+    max-parts-per-body: 4096
+
+    # display entities across every body, past this nothing new spawns
+    max-total-parts: 20000
+
+    # static world colliders held at once, past this no new terrain is added
+    max-terrain-colliders: 40000
+
+    # blocks/second a body may travel, clamped every tick. a body cannot
+    # outrun the terrain it collides with, so this should stay at or below
+    # terrain-radius * 20
+    max-speed: 60.0
+
+    # radians/second of spin, clamped the same way
+    max-spin: 25.0
+
+    # drop a body whose position, speed or spin has gone to NaN or infinity
+    # instead of handing it to the solver
+    drop-broken-bodies: true
+
+    # drop a body that has fallen this far below the world
+    void-margin: 64.0
+
+    # if one solver step takes longer than this many milliseconds for
+    # watchdog-ticks ticks in a row, the engine stops itself and says so.
+    # 0 turns the watchdog off
+    watchdog-ms: 250
+    watchdog-ticks: 40
+
+  # load and measure the world ahead of a moving body, so it never meets a
+  # chunk that is not there yet. this is what keeps fast bodies from tunnelling
+  prefetch:
+    enabled: true
+
+    # seconds of travel to look ahead
+    seconds: 1.0
+
+    # async chunk requests started per tick, shared across every body
+    chunks-per-tick: 8
+
+    # collide along the whole path a body will cover this tick instead of only
+    # where it starts and ends
+    sweep: true
+
+    # blocks between samples along that path, smaller is safer and costs more
+    sweep-step: 1.0
+
+# ragdolls, see /skp ragdoll
+ragdoll:
+  mineskin-key: ""
+
+  # how the limbs are drawn: auto picks heads when a mineskin key is set, else blocks
+  default-look: auto
+
+  # kg per block of limb, heavier lands harder and drags its joints more
+  density: 2.8
+
+  # bounce of a limb against the world, 0 to 1
+  restitution: 0.05
+
+  # limb friction, -1 borrows physics.friction
+  friction: -1.0
+
+  # blocks the limbs wear when no skin is used
+  shirt: CYAN_CONCRETE
+
+  pants: BLUE_CONCRETE
+
+  # the head turns to where the holder is looking while a limb is grabbed
+  head-look: true
+
+  # how sharply it turns, higher snaps
+  head-look-response: 10.0
+
+  # limbs of one ragdoll collide with each other
+  limb-collision: false
+
+  # pull a limb back to its joint when the solver loses it
+  repair: true
+
+  # how far a limb may drift from its joint before it is pulled back
+  snap-distance: 0.6
+
+  # seconds before a ragdoll despawns on its own, 0 keeps it forever
+  lifetime: 0.0
+
+  # how far each joint may bend, in radians: swing is the main hinge, then
+  # sideways, then twist along the limb
+  joints:
+    head:
+      swing: 0.7
+      side: 0.5
+      twist: 0.6
+    arm:
+      swing: 2.6
+      side: 1.6
+      twist: 0.6
+    leg:
+      swing: 1.4
+      side: 0.5
+      twist: 0.3
+
+format:
+  prefix: "<gray>[<aqua>SkPhysics<gray>]</gray> "
+  colors:
+    good: "<green>"
+    bad: "<red>"
+    warn: "<yellow>"
+    info: "<gray>"
+    value: "<white>"
+    accent: "<aqua>"
